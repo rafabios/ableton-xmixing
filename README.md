@@ -4,7 +4,7 @@ Mixagem automática dentro do Ableton. O VST3 vai em cada canal e na Master, ouv
 
 ![XMixing](site/assets/tela.png)
 
-**[Página e downloads](https://rafabios.github.io/ableton-xmixing/)** · [Todas as versões](https://github.com/rafabios/ableton-xmixing/releases)
+**[Página e downloads](https://xmixing.vemcompy.tec.br/)** · [Todas as versões](https://github.com/rafabios/ableton-xmixing/releases)
 
 ## Instalar
 
