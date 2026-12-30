@@ -1,0 +1,8 @@
+/build*/
+/.local/
+/dist/
+backup-*/
+versoes/
+*.tar.gz
+/versoes/
+/backup-*/

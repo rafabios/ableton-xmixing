@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XMixing: mixagem automática para Ableton</title>
+<meta name="description" content="VST3 grátis que ouve todos os canais do Ableton e acerta volume, EQ, dinâmica e espaço entre eles. Código aberto, para Windows.">
+<meta property="og:title" content="XMixing: mixagem automática para Ableton">
+<meta property="og:description" content="VST3 grátis que ouve todos os canais do Ableton e acerta volume, EQ, dinâmica e espaço entre eles. Código aberto, para Windows.">
+<meta property="og:image" content="https://rafabios.github.io/ableton-xmixing/assets/tela.png">
+<link rel="canonical" href="https://rafabios.github.io/ableton-xmixing/">
+<link rel="icon" href="assets/icone.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wood">
+  <header><a class="name" href="./"><img src="assets/icone.png" width="40" height="40" alt="">XMixing</a>
+    <nav><a href="#usar">Como usar</a><a href="#instalar">Instalar</a><a href="https://github.com/rafabios/ableton-xmixing">Código no GitHub</a></nav></header>
+  <main class="hero">
+    <div><h1>Todos os canais mixados juntos</h1><p class="lead">Coloque o XMixing em cada canal e um na Master. Ele ouve o drop, reconhece kick, baixo, leads e o resto, e acerta volume, EQ e espaço entre eles.</p>
+      <a class="btn" href="#instalar">Baixar grátis</a><small>Windows 10 ou 11, 64 bits. <span class="version"></span></small></div>
+    <img src="assets/tela.png" alt="Central do XMixing com a lista de canais, o tipo de cada um, os processos ligados e os controles da mix" fetchpriority="high">
+  </main>
+</div>
+<section class="band" id="usar"><div class="in"><h2>Um em cada canal, outro na Master</h2>
+  <ol class="steps"><li><h3>Coloque nos canais</h3><p>O XMixing é o último efeito de cada canal ou grupo, nunca dos dois. Deixe os faders em 0 dB.</p></li><li><h3>Mixe na Central</h3><p>O da Master é a Central. Toque o drop e aperte Mixar. Ele ouve 20 segundos de som.</p></li><li><h3>Confira e ajuste</h3><p>Veja o tipo de cada canal, troque o preset se quiser e compare Antes e Depois no mesmo volume.</p></li></ol></div></section>
+<section class="band panel"><div class="in split"><div><h2>Cada mudança tem um motivo</h2><p>Clique em um canal para ver o que mudou e por quê. O que você mexer na janela do canal vale por cima do automático. Estilos disponíveis:</p>
+    <ul class="styles"><li>Psy full-on</li><li>Psy progressive</li><li>Dark / forest</li><li>Hi-tech / psycore</li><li>Techno</li><li>Melodic house / techno</li><li>House / tech house</li><li>EDM / big room</li><li>Trance</li><li>Drum and bass</li><li>Dubstep / bass</li></ul></div>
+    <ul class="leds">
+        <li><b>Volume</b><span>Coloca cada canal na distância certa do kick, medida depois de todo o processamento.</span></li>
+        <li><b>EQ de 8 bandas</b><span>Corrige o timbre conforme o tipo e abre espaço para o canal mais importante.</span></li>
+        <li><b>Compressão, punch e saturação</b><span>Dosadas pelo som do canal. Os harmônicos ajudam o grave a aparecer em caixas pequenas.</span></li>
+        <li><b>Pump, largura e grave em mono</b><span>Os outros canais abaixam na batida para o kick passar, e o grave fica no centro.</span></li>
+    </ul></div>
+  <div class="in"><img class="shot" src="assets/tela2.png" alt="XMixing aberto em um canal de kick, com a curva de EQ, os controles e a lista do que foi feito" loading="lazy"></div></section>
+<section class="band" id="instalar"><div class="in split"><div><h2>Baixar e instalar</h2>
+    <div class="get"><a class="btn" href="https://github.com/rafabios/ableton-xmixing/releases/latest/download/XMixing-VST3-Windows-x64.zip">Baixar VST3</a></div>
+    <p class="fine"><span class="version"></span> Windows 10 ou 11, 64 bits. Versão de teste. Cada pacote é compilado e testado pelo GitHub Actions a partir do código público. Veja <a href="https://github.com/rafabios/ableton-xmixing/releases">todas as versões</a>.</p>
+    <p class="fine">O pacote não tem assinatura digital. Se o Windows mostrar um aviso, confira o arquivo pelo <a href="https://github.com/rafabios/ableton-xmixing/releases/latest/download/SHA256SUMS.txt">SHA-256</a>.</p></div>
+  <ol class="inst"><li>Baixe o ZIP do VST3 e extraia.</li><li>Feche o Ableton. Copie <b>XMixing.vst3</b> para <code>C:\Program Files\Common Files\VST3</code>. O Windows pede permissão de administrador.</li><li>Abra o Ableton. Em Preferências, Plug-Ins, ligue a pasta de sistema VST3 e procure <b>Vemcompy Labs, XMixing</b>.</li><li>Coloque um XMixing no fim de cada canal e outro na Master, antes do XMaster se você usar os dois.</li></ol></div></section>
+<section class="band panel"><div class="in"><h2>Bom saber</h2><dl><div><dt>Já está pronto?</dt><dd>Ainda é versão de teste. Os estilos novos têm valores estimados, então decida ouvindo e guarde uma cópia do projeto.</dd></div><div><dt>Por que a mix sai baixa?</dt><dd>Ela deixa folga para o master. Quem sobe o volume é o XMaster ou o seu limiter.</dd></div><div><dt>Funciona em outras DAWs?</dt><dd>Só foi testado no Ableton Live no Windows. Os canais só se enxergam se a DAW carregar todos os plugins no mesmo processo.</dd></div><div><dt>Uma pista não toca no drop. E agora?</dt><dd>Toque outra parte e aperte + Outro trecho. Ele mixa só o que faltou.</dd></div><div><dt>Tem para Mac?</dt><dd>Não há pacote para macOS.</dd></div></dl></div></section>
+<section class="band wood"><div class="in pair"><img src="assets/icone-par.png" width="88" height="88" alt=""><div><h2>Falta o master?</h2><p>O XMaster vai depois do XMixing na Master e leva o drop até o volume do estilo.</p></div>
+  <a class="btn dark" href="https://rafabios.github.io/ableton-xmaster/">Conhecer o XMaster</a></div></section>
+<footer><div class="in"><nav><a href="https://github.com/rafabios/ableton-xmixing">Código</a><a href="https://github.com/rafabios/ableton-xmixing/issues">Relatar um problema</a><a href="https://github.com/rafabios/ableton-xmixing/blob/main/LICENSE">Licença AGPL-3.0</a></nav>
+  <p>Feito pela Vemcompy Labs. Ableton é marca da Ableton AG e VST é marca da Steinberg Media Technologies GmbH. Este projeto não tem ligação com elas.</p></div></footer>
+<script src="release.js" defer></script>
+</body>
+</html>

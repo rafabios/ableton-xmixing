@@ -1,0 +1,24 @@
+﻿XMixing
+Mixagem automática. VST3 para Windows 10 ou 11, 64 bits.
+
+INSTALAR O VST3 NO ABLETON
+1. Feche o Ableton.
+2. Copie XMixing.vst3 para C:\Program Files\Common Files\VST3
+   O Windows pede permissão de administrador.
+3. Abra o Ableton. Em Preferências, Plug-Ins, ligue a pasta de sistema VST3
+   e procure por Vemcompy Labs, XMixing.
+
+USAR
+1. Coloque o XMixing como último efeito de cada canal ou grupo, nunca dos dois.
+2. Coloque outro na Master. Ele vira a Central. Deixe os faders em 0 dB.
+3. Toque o drop e aperte MIXAR. Ele ouve 20 segundos com som.
+4. Confira o tipo de cada canal e compare Antes e Depois.
+
+O pacote não tem assinatura digital. Se o Windows mostrar um aviso, confira o
+arquivo pelo SHA256SUMS.txt da página de versões.
+
+Código-fonte desta versão, ajuda e novas versões:
+https://github.com/rafabios/ableton-xmixing
+
+Software livre sob a licença AGPL-3.0, sem garantia. Veja LICENSE.txt.
+O pacote inclui componentes de terceiros. Veja LICENCAS-DE-TERCEIROS.txt.

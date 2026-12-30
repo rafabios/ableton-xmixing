@@ -1,0 +1,69 @@
+name: Compilar e publicar
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['site/**', '**.md', '.github/workflows/pages.yml']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - name: Configurar
+        # Runtime do Visual C++ embutido, para o usuário não precisar instalar nada.
+        run: cmake -S . -B build -A x64 "-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded"
+      - name: Compilar
+        run: cmake --build build --config Release --parallel 4
+      - name: Testar
+        run: ctest --test-dir build -C Release --output-on-failure
+      - name: Empacotar
+        shell: pwsh
+        run: ./packaging/Package.ps1
+      - uses: actions/upload-artifact@v7
+        with:
+          name: XMixing-Windows-x64
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 30
+
+  # Publica uma versão nova sempre que o VERSION do CMakeLists.txt mudar.
+  release:
+    needs: windows
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: XMixing-Windows-x64
+          path: dist
+      - name: Publicar versão
+        run: |
+          set -euo pipefail
+          version=$(sed -nE 's/^project\(XMixing VERSION ([0-9.]+).*/\1/p' CMakeLists.txt)
+          test -n "$version"
+          if gh api "repos/$GH_REPO/releases/tags/v$version" --silent 2>/dev/null; then
+            echo "A versão $version já foi publicada."
+            exit 0
+          fi
+          cat > notes.md <<EOF
+          Baixe o ZIP, extraia e siga o LEIA-ME.txt. Windows 10 ou 11, 64 bits. Versão de teste.
+
+          O pacote não tem assinatura digital, então o Windows pode mostrar um aviso ao abrir. O SHA256SUMS.txt permite conferir o arquivo baixado.
+          EOF
+          gh release create "v$version" dist/* --target "$GITHUB_SHA" --title "XMixing $version" --notes-file notes.md --generate-notes --latest

@@ -1,0 +1,48 @@
+@font-face{font-family:Barlow;font-weight:500;src:url(fonts/Barlow_500Medium.ttf);font-display:swap}
+@font-face{font-family:Barlow;font-weight:600;src:url(fonts/Barlow_600SemiBold.ttf);font-display:swap}
+@font-face{font-family:"JetBrains Mono";font-weight:600;src:url(fonts/JetBrainsMono_600SemiBold.ttf);font-display:swap}
+:root{color-scheme:dark;--panel:#1f2226;--deep:#15171a;--screen:#0a0e0d;--ink:#f1f3f2;--soft:#b3bab7;--line:#353a3f;--green:#35d996;--btn:#1a9e6b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--deep);color:var(--ink);font:500 17px/1.6 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,54px)}h2{font-size:clamp(28px,3.4vw,38px)}h3{font-size:21px}
+p{margin:0}a{color:inherit;text-underline-offset:4px}a:hover{color:var(--green)}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+img{display:block;max-width:100%;height:auto}code{overflow-wrap:anywhere;font:600 .86em "JetBrains Mono",monospace}
+.wood{background:linear-gradient(#1a0d06a6,#1a0d06c4),#4a2d1b url(assets/madeira.webp) center/cover}
+.band{padding:clamp(48px,6vw,84px) max(5vw,18px)}
+.in{max-width:1160px;margin:auto}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;padding:18px max(5vw,18px)}
+header>*{max-width:100%}
+.name{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:600;text-decoration:none;margin-right:auto}
+header nav{display:flex;flex-wrap:wrap;gap:0 24px}header nav a{padding:10px 0;text-decoration:none}
+.wood header,.wood h1,.wood .lead,.wood small{text-shadow:0 1px 3px #000c}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:44px;align-items:center;padding:32px max(4vw,18px) 64px;max-width:1500px;margin:auto}
+.lead{font-size:19px;margin:20px 0 28px;max-width:34em}
+.hero img{border-radius:8px;box-shadow:0 24px 60px #000a,0 0 0 1px #000}
+.btn{display:inline-block;background:linear-gradient(#22ad77,#0f7a50);color:#fff;font-weight:600;text-decoration:none;padding:15px 26px;border-radius:7px;box-shadow:inset 0 1px #ffffff40,0 3px 8px #0008}
+.btn:hover{color:#fff;filter:brightness(1.12)}
+.btn.dark{background:linear-gradient(#454b52,#2b2f34)}
+.hero small{display:block;margin-top:14px;font-size:15px;line-height:1.5}
+.steps{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.steps p{color:var(--soft);margin-top:8px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:52px;align-items:start}
+.split>div>p{color:var(--soft);margin-top:16px;max-width:36em}
+.panel{background:var(--panel)}
+.leds{list-style:none;margin:0;padding:10px 24px;background:var(--screen);border-radius:8px;box-shadow:inset 0 0 0 1px #000,0 1px #ffffff14}
+.leds li{position:relative;padding:15px 0 15px 26px;border-bottom:1px solid #1d2422;line-height:1.45}.leds li:last-child{border:0}
+.leds li:before{content:"";position:absolute;left:0;top:23px;width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 9px var(--green)}
+.leds b{font-weight:600}.leds span{display:block;color:var(--soft);font-size:16px}
+.shot{margin-top:52px;border-radius:8px;box-shadow:0 18px 44px #0008}
+.styles{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:26px 0 0}
+.styles li{background:var(--screen);padding:9px 15px;border-radius:5px;box-shadow:inset 0 0 0 1px #000,0 1px #ffffff14}
+.get{display:flex;flex-wrap:wrap;gap:14px;margin:26px 0 16px}
+ol.inst{color:var(--soft);padding-left:22px;margin:18px 0 0}ol.inst li{margin-bottom:12px}ol.inst b{color:var(--ink);font-weight:600}
+.fine{color:var(--soft);font-size:16px;margin-top:14px}
+dl{margin:32px 0 0;columns:2;column-gap:52px}dl div{break-inside:avoid;margin-bottom:26px}dt{font-weight:600}dd{margin:5px 0 0;color:var(--soft)}
+.pair{display:flex;align-items:center;gap:26px;flex-wrap:wrap}.pair img{width:88px}.pair div{flex:1 1 300px}.pair p{margin-top:8px;text-shadow:0 1px 3px #000c}
+.wood h2{text-shadow:0 1px 3px #000c}
+footer{padding:32px max(5vw,18px) 44px;color:var(--soft);font-size:15px}footer nav{display:flex;flex-wrap:wrap;gap:4px 26px;margin-bottom:16px}footer nav a{padding:8px 0}
+@media(max-width:940px){.hero,.split{grid-template-columns:minmax(0,1fr);gap:34px}.steps{grid-template-columns:minmax(0,1fr);gap:24px}dl{columns:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
